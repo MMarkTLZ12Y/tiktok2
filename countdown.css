@@ -1,0 +1,40 @@
+:root{
+  --border: rgba(255,255,255,.15);
+  --text: #fff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:#03060f;
+}
+
+body.countdown{
+  display:grid;
+  place-items:center;
+  min-height:100dvh;
+}
+
+.countdown .countdown-wrap{ text-align:center; }
+
+.countdown .timer{
+  font-size: clamp(4rem, 14rem, 18vw);
+  letter-spacing:.03em;
+  font-weight:800;
+  user-select:none;
+  cursor:pointer;
+  text-shadow:0 0 30px #08f8;
+}
+
+/* Lejárat villanás */
+.flash{
+  position:fixed; inset:0;
+  background:radial-gradient(circle,#fff,#89f,#04f);
+  opacity:0; pointer-events:none;
+  transition:opacity .6s ease;
+}
+.flash.show{ opacity:.9; }
+.hidden{ display:none !important; }

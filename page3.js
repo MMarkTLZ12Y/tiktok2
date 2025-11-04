@@ -37,11 +37,7 @@ function loadItems(){
 function getSignature(arr){ return JSON.stringify(arr); }
 function isPermutation(a,n){ if(!Array.isArray(a)||a.length!==n) return false;
   const s=new Set(a); if(s.size!==n) return false; for(let i=0;i<n;i++) if(!s.has(i)) return false; return true; }
-function shuffle(arr){
-  const a=arr.slice();
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 
 // === Keréksorrend generálása, extrák 1/3 körönként ===
 function buildWheelOrderWithSpacedExtras(){
@@ -254,7 +250,7 @@ function createWheelSVG(itemsArr, orderArr){
 
     const centerAngle = start + sliceDeg/2;
     const innerR = r * 0.38;
-    const outerR = r * 0.92;             // <<< javítva (const outerR)
+    const outerR = r * 0.92;
     const labelW = Math.max(100, outerR - innerR);
     const labelH = 24;
 
@@ -335,18 +331,26 @@ function init(){
     }, {once:true});
   });
 
+  // Billentyűk: Q = popup zár; S = index; C = visszaszámláló
   window.addEventListener('keydown', (e)=>{
-    if(e.key.toLowerCase()==='q'){
+    const k = e.key.toLowerCase();
+    if (k === 'q'){
       if(spinning) return;
       if(lockedAfterSpin){
         hideModal();
         lockedAfterSpin=false;
       }
+    } else if (k === 's'){
+      // kérdések szerkesztése
+      window.location.href = 'index.html';
+    } else if (k === 'c'){
+      // visszaszámláló (page2.html)
+      window.location.href = 'page2.html';
     }
   });
 
   const bd = document.getElementById('modalBackdrop');
-  bd.addEventListener('click', (ev)=>{ if(ev.target===bd){ /* no-op */ } });
+  bd.addEventListener('click', (ev)=>{ if(ev.target===bd){ /* no-op, csak Q-val zárjuk */ } });
 }
 
 document.addEventListener('DOMContentLoaded', init);
